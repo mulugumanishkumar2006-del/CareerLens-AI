@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Mail, Lock, User, ArrowRight, Sparkles } from 'lucide-react';
+import { Mail, User, ArrowRight, Sparkles } from 'lucide-react';
 
 export const Auth: React.FC = () => {
   const { login } = useApp();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isLogin) {
-      // Mock login validation
       login(email.split('@')[0] || "User", email || "user@careerlens.ai");
     } else {
       login(name || "User", email || "user@careerlens.ai");
@@ -94,7 +92,7 @@ export const Auth: React.FC = () => {
             {isLogin ? 'Welcome Back' : 'Create Account'}
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            {isLogin ? 'Enter details to access your career insights' : 'Sign up to unlock career intelligence'}
+            {isLogin ? 'Enter your email to access all platform features immediately' : 'Sign up with email to unlock full career intelligence'}
           </p>
         </div>
 
@@ -128,22 +126,6 @@ export const Auth: React.FC = () => {
                 style={{ paddingLeft: '40px' }}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Password</label>
-            <div style={{ position: 'relative' }}>
-              <Lock size={16} style={{ position: 'absolute', left: '14px', top: '14px', color: 'var(--text-muted)' }} />
-              <input
-                type="password"
-                placeholder="••••••••"
-                className="form-input"
-                style={{ paddingLeft: '40px' }}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 required
               />
             </div>

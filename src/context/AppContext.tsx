@@ -201,11 +201,57 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const login = (name: string, email: string) => {
     setUser({ name, email });
+    
+    // Automatically load default Software Engineer case to enable all dashboard options
+    const defaultPreset = DEMO_PRESETS.software_engineer;
+    const customizedPreset = {
+      ...defaultPreset,
+      resume: {
+        ...defaultPreset.resume,
+        name: name,
+        email: email
+      }
+    };
+    setResumeFile("Alex_Rivera_Resume.pdf");
+    setJobDescription("Fullstack Frontend Engineering Role requiring typescript Next.js, and responsiveness optimizations at Vercel Innovations.");
+    setJobTitle(customizedPreset.job.title);
+    setJobCompany(customizedPreset.job.company);
+    setAnalysisResult(customizedPreset);
+
+    localStorage.setItem('careerlens-resume-file', "Alex_Rivera_Resume.pdf");
+    localStorage.setItem('careerlens-job-desc', "Fullstack Frontend Engineering Role requiring typescript Next.js, and responsiveness optimizations at Vercel Innovations.");
+    localStorage.setItem('careerlens-job-title', customizedPreset.job.title);
+    localStorage.setItem('careerlens-job-company', customizedPreset.job.company);
+    localStorage.setItem('careerlens-analysis', JSON.stringify(customizedPreset));
+
     setView('dashboard');
   };
 
   const signup = (name: string, email: string) => {
     setUser({ name, email });
+    
+    // Automatically load default Software Engineer case to enable all dashboard options
+    const defaultPreset = DEMO_PRESETS.software_engineer;
+    const customizedPreset = {
+      ...defaultPreset,
+      resume: {
+        ...defaultPreset.resume,
+        name: name,
+        email: email
+      }
+    };
+    setResumeFile("Alex_Rivera_Resume.pdf");
+    setJobDescription("Fullstack Frontend Engineering Role requiring typescript Next.js, and responsiveness optimizations at Vercel Innovations.");
+    setJobTitle(customizedPreset.job.title);
+    setJobCompany(customizedPreset.job.company);
+    setAnalysisResult(customizedPreset);
+
+    localStorage.setItem('careerlens-resume-file', "Alex_Rivera_Resume.pdf");
+    localStorage.setItem('careerlens-job-desc', "Fullstack Frontend Engineering Role requiring typescript Next.js, and responsiveness optimizations at Vercel Innovations.");
+    localStorage.setItem('careerlens-job-title', customizedPreset.job.title);
+    localStorage.setItem('careerlens-job-company', customizedPreset.job.company);
+    localStorage.setItem('careerlens-analysis', JSON.stringify(customizedPreset));
+
     setView('dashboard');
   };
 

@@ -46,8 +46,7 @@ export const App: React.FC = () => {
     toggleTheme, 
     notifications, 
     markNotificationRead, 
-    markAllNotificationsRead,
-    analysisResult
+    markAllNotificationsRead
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -107,12 +106,12 @@ export const App: React.FC = () => {
   // Nav configurations
   const menuItems = [
     { view: 'dashboard' as ViewType, label: 'Dashboard', icon: <Grid size={18} /> },
-    { view: 'match-engine' as ViewType, label: 'Match Engine', icon: <GitBranch size={18} />, requiresAnalysis: true },
-    { view: 'roadmap' as ViewType, label: 'Learning Roadmap', icon: <BookOpen size={18} />, requiresAnalysis: true },
-    { view: 'interview-prep' as ViewType, label: 'Interview Coach', icon: <UserCheck size={18} />, requiresAnalysis: true },
-    { view: 'document-gen' as ViewType, label: 'Document Gen', icon: <FileText size={18} />, requiresAnalysis: true },
+    { view: 'match-engine' as ViewType, label: 'Match Engine', icon: <GitBranch size={18} /> },
+    { view: 'roadmap' as ViewType, label: 'Learning Roadmap', icon: <BookOpen size={18} /> },
+    { view: 'interview-prep' as ViewType, label: 'Interview Coach', icon: <UserCheck size={18} /> },
+    { view: 'document-gen' as ViewType, label: 'Document Gen', icon: <FileText size={18} /> },
     { view: 'tracker' as ViewType, label: 'App Tracker', icon: <Activity size={18} /> },
-    { view: 'analytics' as ViewType, label: 'Analytics Insights', icon: <BarChart2 size={18} />, requiresAnalysis: true },
+    { view: 'analytics' as ViewType, label: 'Analytics Insights', icon: <BarChart2 size={18} /> },
     { view: 'profile' as ViewType, label: 'My Profile', icon: <User size={18} /> },
     { view: 'settings' as ViewType, label: 'Settings', icon: <SettingsIcon size={18} /> },
     { view: 'admin' as ViewType, label: 'Admin Panel', icon: <Database size={18} /> },
@@ -185,7 +184,7 @@ export const App: React.FC = () => {
         <nav style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>
           {menuItems.map((item, idx) => {
             const isActive = view === item.view;
-            const isDisabled = item.requiresAnalysis && !analysisResult;
+            const isDisabled = false;
 
             return (
               <button
